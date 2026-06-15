@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>月色真美，风也温柔</title>
+    <!-- 引入图标库 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        }
+
+        /* ========== 在这里修改背景图片 ========== */
+        body {
+            background: url("https://s41.ax1x.com/2026/06/16/pml7e3j.png") no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            color: #1a1a1a; /* 全局字体改成深黑色 */
+            line-height: 1.6;
+        }
+
+        /* 页面容器 */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* 大方块卡片通用样式 - 增加背景不透明度，适配黑色字体 */
+        .card {
+            background: rgba(255, 255, 255, 0.85); /* 卡片背景更白，黑色字更清晰 */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+            transition: background 0.3s ease;
+        }
+
+        .card:hover {
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        /* 头部头像区域 */
+        .header-card {
+            text-align: center;
+        }
+
+        .avatar-wrap {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(0, 0, 0, 0.2); /* 头像边框改成黑色半透 */
+        }
+
+        #avatarUpload {
+            display: none;
+        }
+
+        .avatar-btn {
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            background: rgba(255, 255, 255, 0.8); /* 按钮背景改成白色半透 */
+            color: #1a1a1a; /* 按钮文字黑色 */
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .name {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: rgba(0, 0, 0, 0.7); /* 副标题深灰色 */
+            font-size: 16px;
+        }
+
+        /* 内容网格布局 */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .card-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .card-title i {
+            margin-right: 10px;
+            opacity: 0.8;
+        }
+
+        .card-text {
+            color: rgba(0, 0, 0, 0.85); /* 正文深黑色 */
+            font-size: 15px;
+        }
+
+        /* 链接样式 */
+        .link-item {
+            color: rgba(0, 0, 0, 0.9); /* 链接黑色 */
+            text-decoration: underline;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .link-item:hover {
+            opacity: 1;
+        }
+
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: rgba(0, 0, 0, 0.5); /* 页脚浅灰色 */
+            font-size: 13px;
+        }
+
+        /* 手机端适配 */
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            .name {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部：头像 + 昵称 -->
+        <div class="card header-card">
+            <div class="avatar-wrap">
+                < img id="avatar" class="avatar" src="https://picsum.photos/200/200" alt="头像">
+                <input type="file" id="avatarUpload" accept="image/*">
+                <label for="avatarUpload" class="avatar-btn">更换</label>
+            </div>
+            <div class="name">鬼先生</div>
+            <div class="subtitle">很荣幸你来到我的个人主页</div>
+        </div>
+
+        <!-- 四大内容方块 -->
+        <div class="content-grid">
+            <!-- 方块1：关于我 -->
+            <div class="card">
+                <h3 class="card-title">
+                    <i class="fa fa-user"></i>关于我
+                </h3>
+                <p class="card-text">
+                    目前一名苦逼的安徽高中生在读，平常喜欢捣鼓一些没用
+                     的东西，凭兴趣开发了本站，以后可能会写一些别的东西
+                     在这上面，也可能不会，maybe？
+                 </p >
+             </div>
+             <!-- 方块2：兴趣爱好 -->
+             <div class="card">
+                 <h3 class="card-title">
+                     <i class="fa fa-heart"></i>兴趣爱好
+                 </h3>
+                 <p class="card-text">
+                     看书，听歌，看视频和动漫，玩一些小游戏，学一些有意思的东西
+                     ，家里宅
+                 </p >
+             </div>
+             <!-- 方块3：个人特长 -->
+             <div class="card">
+                 <h3 class="card-title">
+                     <i class="fa fa-star"></i>个人特长
+                 </h3>
+                 <p class="card-text">
+                     吃吃吃吃吃吃吃，睡睡睡睡睡睡睡
+                     ，玩玩玩玩玩玩玩
+                 </p >
+             </div>
+             <!-- 方块4：联系方式 / B站链接 -->
+             <div class="card">
+                 <h3 class="card-title">
+                     <i class="fa fa-link"></i>找到我
+                 </h3>
+                 <p class="card-text" style="margin-bottom: 12px;">
+                     可以在这里找到我的作品与日常动态，记得关注，我的账号快被片姐占领了doge
+                 </p >
+                 <!-- B站链接，低调呈现 -->
+                 <a href=" " target="_blank" class="link-item">
+                     Bilibili 个人主页
+                 </a >
+             </div>
+         </div>
+         <!-- 页脚 -->
+         <div class="footer">
+             Personal Homepage · 2026
+         </div>
+     </div>
+     <script>
+         // 更换头像功能
+         const avatarImg = document.getElementById('avatar');
+         const avatarUpload = document.getElementById('avatarUpload');
+         avatarUpload.addEventListener('change', function (e) {
+             const file = e.target.files[0];
+             if (!file) return;
+             const reader = new FileReader();
+             reader.onload = function (event) {
+                 avatarImg.src = event.target.result;
+             };
+             reader.readAsDataURL(file);
+         });
+     </script>
+ </body>
+ </html>
